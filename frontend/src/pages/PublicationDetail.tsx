@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -21,6 +21,10 @@ import {
 export default function PublicationDetail() {
   const { slug } = useParams<{ slug: string }>();
   const [sourceNotice, setSourceNotice] = useState(false);
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   const publication = slug ? getPublicationBySlug(slug) : undefined;
 

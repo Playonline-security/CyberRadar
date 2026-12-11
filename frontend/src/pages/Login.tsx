@@ -60,6 +60,22 @@ export default function Login() {
     }
   };
 
+  const handleDemoLogin = async () => {
+    setSubmitted(false);
+    setErrors({ email: "", password: "" });
+    setNotify(null);
+    const ok = await login(DEMO_EMAIL, DEMO_PASSWORD);
+    if (ok) {
+      navigate("/explorar", { replace: true });
+    } else {
+      setNotify({
+        message:
+          "No fue posible iniciar sesión con la cuenta de demostración.",
+        type: "error",
+      });
+    }
+  };
+
   return (
     <AuthShell
       eyebrow="Inicio de sesión"
@@ -87,6 +103,16 @@ export default function Login() {
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <Button
+          type="button"
+          variant="navy"
+          size="sm"
+          onClick={handleDemoLogin}
+          disabled={isLoading}
+        >
+          {isLoading ? "Iniciando sesión…" : "Ingresar con cuenta demo"}
+        </Button>
+
         <Input
           label="Correo electrónico"
           type="email"
